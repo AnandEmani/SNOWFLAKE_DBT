@@ -8,7 +8,7 @@ with cte as(
     dayname(date(to_timestamp(started_at))) as dayname_started_at,
     {{weekday_function('started_at')}} as day_type,
     {{season_function('started_at')}} as station_of_year
-    from {{ source('demosourcename', 'bike') }}
+    from {{ ref('bike_stg') }}
     where started_at != 'started_at'
 )
 

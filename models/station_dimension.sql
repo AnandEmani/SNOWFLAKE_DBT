@@ -3,7 +3,7 @@ with cte1 as(
     START_STATION_NAME as STATION_NAME,
     START_LAT as STATION_LAT,
     START_LNG as STATION_LNG
-     from {{ source('demosourcename', 'bike') }}
+     from {{ ref('bike_stg') }}
      where STARTED_AT != 'started_at'
 )
 select * from cte1
